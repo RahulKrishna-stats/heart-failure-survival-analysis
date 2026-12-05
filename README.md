@@ -57,4 +57,3 @@ R, tidyverse, gtsummary, survival, survminer, Quarto, Git/GitHub
 
 ## Status
 Work in progress.
-
