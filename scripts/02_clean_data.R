@@ -27,4 +27,31 @@ dict_check <- tibble(
 dict_check
 
 table(hf$sex)
-table(hf$sex)
+
+hf_clean <- hf |>
+  mutate(
+    across(c("anaemia", "diabetes", "high_blood_pressure", "smoking"),
+           ~ factor(.x, level = c(0,1), labels = c("No", "Yes"))),
+    sex = factor(sex, level = c(0,1), labels = c("Female", "Male")),
+    outcome = factor(death_event, levels = c(0,1), labels = c("Did not died", "Died"))
+  )
+glimpse(hf_clean)
+table(hf_clean$sex, hf$sex)
+table(hf_clean$death_event, hf$death_event)
+levels(hf_clean$anaemia)
+levels(hf_clean$sex)
+levels(hf_clean$outcome)
+
+hf_clean |> 
+  summarise(across(c(age, ejection_fraction, serum_creatinine, serum_sodium,
+                     creatinine_phosphokinase, platelets, time),
+                   list(min = min, max = max)))
+
+#makes a processed folder inside data/
+#showWarnings = FALSE stops a warning if it already exists.
+dir.create(here("data", "processed"), showWarnings = FALSE)
+
+#stores the data frame exactly as it is, factors and level order included
+saveRDS(hf_clean, here("data", "processed", "hf_clean.rds"))
+
+hf_clean <- readRDS(here("data", "processed", "hf_clean.rds"))
