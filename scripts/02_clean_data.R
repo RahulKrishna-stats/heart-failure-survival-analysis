@@ -33,7 +33,7 @@ hf_clean <- hf |>
     across(c("anaemia", "diabetes", "high_blood_pressure", "smoking"),
            ~ factor(.x, level = c(0,1), labels = c("No", "Yes"))),
     sex = factor(sex, level = c(0,1), labels = c("Female", "Male")),
-    outcome = factor(death_event, levels = c(0,1), labels = c("Did not died", "Died"))
+    outcome = factor(death_event, levels = c(0,1), labels = c("Did not die", "Died"))
   )
 glimpse(hf_clean)
 table(hf_clean$sex, hf$sex)
